@@ -1,0 +1,571 @@
+// LC - 387. First Unique Character in a String
+ 
+
+class Solution {
+    public int firstUniqChar(String s) {
+        int[] count = new int[26];
+
+        // Count the frequency of each character
+        for (int i = 0; i < s.length(); i++) {
+            count[s.charAt(i) - 'a']++;
+        }
+
+        // Find the first non-repeating character
+        for (int i = 0; i < s.length(); i++) {
+            if (count[s.charAt(i) - 'a'] == 1) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+}
+
+Inputs = "loveleetcode"
+Output = 2
+
+-----------------------------------------------------------------------------------------
+// LC - 451. Sort Characters By Frequency
+
+
+import java.util.*;
+
+class Solution {
+    public String frequencySort(String s) {
+        HashMap<Character, Integer> map = new HashMap<>();
+
+        // Count frequency of each character
+        for (char ch : s.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        // Sort characters based on frequency
+        List<Character> list = new ArrayList<>(map.keySet());
+
+        list.sort((a, b) -> map.get(b) - map.get(a));
+
+        // Build the result string
+        StringBuilder result = new StringBuilder();
+
+        for (char ch : list) {
+            int freq = map.get(ch);
+
+            for (int i = 0; i < freq; i++) {
+                result.append(ch);
+            }
+        }
+
+        return result.toString();
+    }
+}
+
+
+Input
+s ="tree"
+Output ="eert"
+--------------------------------------------------------------------------------------------------
+
+STREAMS:
+
+>Streams introduced at java version 8.
+>Its used to process data from arrays and collections.
+>it helps to write code simple and readable.
+>it supports filtering, sorting and transforming data.
+>A stream can be process only once .
+>It doesn't modify original data.
+
+-------------------------------------------------------------------------------
+EXAMPLE 1:
+
+import java.util.Arrays;
+
+public class Main {
+    public static void main(String[] args) {
+      int arr[]={10,20,30,40,50};
+      Arrays.stream(arr).forEach( System.out::println);
+    }
+}
+//:: - scope resolution operator.Always it is used before method name
+
+OUTPUT:
+10
+20
+30
+40
+50
+---------------------------------------------------------------------------------
+EXAMPLE 2:
+
+//Generate Numbers Dynamically
+
+import java.util.Arrays;
+import java.util.stream.IntStream;//java, util, stream - packages, IntStream _ Predefined class
+
+public class Main {
+    public static void main(String[] args) {
+      int arr[]=IntStream.range(1,50).toArray();
+      System.out.println(Arrays.toString(arr));
+//For odd number
+Arrays.stream(arr).filter(n->n%2!=0).forEach(System.out::println);
+    }
+}
+
+OUTPUT:
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49]
+1
+3
+5
+7
+9
+11
+13
+15
+17
+19
+21
+23
+25
+27
+29
+31
+33
+35
+37
+39
+41
+43
+45
+47
+49
+----------------------------------------------------------------------------------------------------------
+EXAMPLE : 3
+
+import java.util.Arrays;
+import java.util.stream.IntStream;//java, util, stream - packages, IntStream _ Predefined class
+
+public class Main {
+    public static void main(String[] args) {
+      System.out.println("Sum is : " + Arrays.stream(IntStream.range(1,10).toArray()).sum());
+      System.out.println("Max is : " + Arrays.stream(IntStream.range(1,50).toArray()).max().getAsInt());
+ 
+    }
+}
+
+OUTPUT:
+Sum is : 45
+Max is : 49
+-------------------------------------------------------------------------------------------------------------
+
+EXAMPLE : 4
+
+// SQUARE OF NUMBERS
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;//java, util, stream - packages, IntStream _ Predefined class
+
+public class Main {
+    public static void main(String[] args) {
+      int[] arr={2,3,4,5,6};
+      Arrays.stream(arr).map(n->n*n).forEach(System.out::println);
+    }
+}
+
+OUTPUT:
+4
+9
+16
+25
+36
+---------------------------------------------------------------------------------------------
+//EXAMPLE - 5
+
+// removing negative number (abs - absolute )
+// mapping take one by one elements
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;//java, util, stream - packages, IntStream _ Predefined class
+
+public class Main {
+    public static void main(String[] args) {
+      int[] arr={50,-10,5,-2,40,7};
+      Arrays.stream(arr).map(n->Math.abs(n)).forEach(e->System.out.print(e+" "));
+    }
+}
+
+output:
+50 10 5 2 40 7
+--------------------------------------------------------------------------------------------------
+// EXAMPLE - 6
+
+
+import java.util.Arrays;
+import java.util.stream.IntStream;//java, util, stream - packages, IntStream _ Predefined class
+
+public class Main {
+    public static void main(String[] args) {
+      int[] arr={10,20,30,10,50,10};
+      Arrays.stream(arr).distinct().forEach(e->System.out.print(e+" "));
+    }
+}
+
+OUTPUT:
+10 20 30 50
+----------------------------------------------------------------------------------------------------
+//LC - 347. Top K Frequent Elements
+
+import java.util.*;
+
+class Solution {
+    public int[] topKFrequent(int[] nums, int k) {
+        HashMap<Integer,Integer> map=new HashMap<>();
+        for(int n:nums)
+        {
+            map.put(n,map.getOrDefault(n,0)+1);
+                    }
+        List<Integer> lst=new ArrayList<>(map.keySet());
+        lst.sort((a,b)->map.get(b)-map.get(a));
+        int res[]=new int[k];
+        for(int i=0;i<k;i++)
+           res[i]=lst.get(i);
+        return res;
+    }
+}
+class Main
+{
+public static void main(String args[])
+{
+int nums[] = {1,1,1,2,2,3};
+Solution s=new Solution();
+int res[]=s.topKFrequent(nums,2);
+for(int r:res)
+System.out.print(r + " ");
+}}
+
+OUTPUT:
+Input:
+nums =[1,1,1,2,2,3]
+k =2
+Output:
+[1,2]
+----------------------------------------------------------------------------------------------------
+
+//LC - 179. Largest Number
+---------------------------------------------------------------------------------------------------
+
+// LC - 1365. How Many Numbers Are Smaller Than the Current Number
+
+class Solution {
+    public int[] smallerNumbersThanCurrent(int[] nums) {
+        return Arrays.stream(nums).map(n->(int)Arrays.stream(nums).filter(x->x<n).count()).toArray();
+
+    }
+}
+
+OUTPUT:
+Input
+nums =
+[8,1,2,2,3]
+Output
+[4,0,1,1,3]
+-----------------------------------------------------------------------------------------------------------
+
+// LC - 1295. Find Numbers with Even Number of Digits
+
+class Solution {
+    public int findNumbers(int[] nums) {
+        return(int)Arrays.stream(nums).filter(n->String.valueOf(n).length()%2==0).count();
+    }
+}
+
+OUTPUT:
+Input
+nums =
+[12,345,2,6,7896]
+Output:
+2
+-----------------------------------------------------------------------------------------------------
+
+// LC - 414. Third Maximum Number
+
+class Solution {
+    public int thirdMax(int[] nums) {
+        int[] res=Arrays.stream(nums).distinct().sorted().toArray();
+    if(res.length<3)
+    return res[res.length-1];
+    return res[res.length-3];
+    }
+
+}
+
+OUTPUT:
+Input
+nums =
+[3,2,1]
+Output
+1
+----------------------------------------------------------------------------------------------------
+JAVA MODULES
+
+J2SE - java to standard edition-- eg: Desktop Application
+Core java
+j2ee - java to enterprise edition-- eg: Web Application
+1)WCD - web component development
+1.servlet 2.jsp(java server page)
+2)BCD - Business component development
+1.EJB(enterprise java bean)
+//Alternate//
+Spring
+1.spring core, 2.Spring MVC 3.Spring Boot
+j2me - java to micro edition
+    >eg: Mobile Applications
+-------------------------------------------------------------------------------------------------------
+
+OOPS - Object Oriented Programming System or Structure
+
+class
+object
+encapsulation
+abstraction
+polymorphism
+inheritance
+dynamic building
+message passing
+-----------------------------------------------------------
+
+CLASS
+**>**User defined datatype
+
+OBJECT
+>blue print of class
+>N no of objects can be created.
+-----------------------------------------------------------
+EXAMPLE - 1
+
+import java.util.*;
+
+class Emp //Emp - name of class
+{
+  void display(){
+    System.out.println("From method");
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      Emp e=new Emp(); //new operator keyword create an instanceof
+      e.display();
+    }
+}
+
+OUTPUT:
+From method
+------------------------------------------------------------------------------------------
+
+EXAMPLE - 3
+
+import java.util.*;
+
+class Emp //Emp - name of class
+{
+  int eno,sal;
+  String ename;
+  void input(int e, int s,String na){
+    eno=e;
+    sal=s;
+    ename=na;
+  }
+  void display(){
+    System.out.println("Emp No : " +eno);
+    System.out.println("Emp Sal : " +sal);
+    System.out.println("Emp Name : " +ename);
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      Emp e=new Emp(); //new operator keyword create an instanceof
+      e.input(4001,200000,"Dhachu");
+      e.display();
+
+    }
+}
+
+OUTPUT:
+Emp No : 4001
+Emp Sal : 200000
+Emp Name : Dhachu
+------------------------------------------------------------------------------------
+EXAMPLE:
+
+import java.util.*;
+
+class Emp //Emp - name of class
+{
+  int eno,sal;//instance variable
+  String ename;//instance variable
+  void input(int e, int s,String na){
+    eno=e;
+    sal=s;
+    ename=na;2
+ 
+  }
+  void display(){
+    System.out.println("Emp No : " +eno);
+    System.out.println("Emp Sal : " +sal);
+    System.out.println("Emp Name : " +ename);
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc=new Scanner(System.in);
+      System.out.print("Enter No: ");
+      int no = sc.nextInt();
+      sc.nextLine();
+      Emp e[]=new Emp[no];//new operator keyword create an instance
+      for(int i=0;i<no;i++){
+        System.out.print("Enter Name : " );
+        String na=sc.nextLine();
+        System.out.print("Enter RegNo : " );
+        int r=sc.nextInt();
+        System.out.print("Enter Salary : " );
+        int s=sc.nextInt();
+        e[i]=new Emp();//every array index have to create new object
+        e[i].input(r,s,na);
+        sc.nextLine();
+      }
+      for(int i =0;i<no;i++)
+      e[i].display();
+
+    }
+}
+OUTPUT:
+Enter No: 2
+Enter Name : Darani
+Enter RegNo : 4004
+Enter Salary : 7000000
+Enter Name : Dhachu
+Enter RegNo : 4011
+Enter Salary : 8000000
+Emp No : 4004
+Emp Sal : 7000000
+Emp Name : Darani
+Emp No : 4011
+Emp Sal : 8000000
+Emp Name : Dhachu
+---------------------------------------------------------------------------------------------------
+
+//LC - 1603. Design Parking System
+
+class ParkingSystem {
+
+    // Number of empty slots for each type of car
+    int[] empty;
+
+    public ParkingSystem(int big, int medium, int small) {
+        this.empty = new int[]{big, medium, small};
+    }
+
+    public boolean addCar(int carType) {
+
+        // If space is available, allocate and return True
+        if (this.empty[carType - 1] > 0) {
+            this.empty[carType - 1]--;
+            return true;
+        }
+
+        // Else, return False
+        return false;
+    }
+}
+/**
+ * Your ParkingSystem object will be instantiated and called as such:
+ * ParkingSystem obj = new ParkingSystem(big, medium, small);
+ * boolean param_1 = obj.addCar(carType);
+ */
+-------------------------------------------------------------------------------------------
+// LC - 705. Design HashSet
+
+class MyHashSet {
+boolean[] set;
+    public MyHashSet() {
+        set=new boolean[100000];
+    }
+    
+    public void add(int key) {
+        set[key]=true;
+    }
+    
+    public void remove(int key) {
+        set[key]=false;
+    }
+    
+    public boolean contains(int key) {
+       return set[key];
+    }
+}
+
+/**
+ * Your MyHashSet object will be instantiated and called as such:
+ * MyHashSet obj = new MyHashSet();
+ * obj.add(key);
+ * obj.remove(key);
+ * boolean param_3 = obj.contains(key);
+ */
+-----------------------------------------------------------------------------------------------
+
+// LC - 706. Design HashMap
+
+
+class MyHashMap {
+int[] arr;
+    public MyHashMap() {
+        arr=new int[1000001];
+        for(int i=0; i<arr.length;i++)
+            arr[i]=-1;
+    }
+    
+    public void put(int key, int value) {
+        arr[key]=value;
+    }
+    
+    public int get(int key) {
+        return arr[key];
+    }
+    
+    public void remove(int key) {
+        arr[key]=-1;
+    }
+}
+
+/**
+ * Your MyHashMap object will be instantiated and called as such:
+ * MyHashMap obj = new MyHashMap();
+ * obj.put(key,value);
+ * int param_2 = obj.get(key);
+ * obj.remove(key);
+ */
+--------------------------------------------------------------------------------------
+STRING IS IMMUTABLE - CAN'T CHANGE VALUE
+StringBuffer,StringBuilder - can change like insert ,remove ,append
+---------------------------------------------------------------------------------
+//String is immutable in java+
+
+// LC - 303. Range Sum Query - Immutable
+
+class NumArray {
+int[] nums;
+    public NumArray(int[] nums) {
+        this.nums=nums;
+    }
+    
+    public int sumRange(int left, int right) {
+        int sum=0;
+        for(int i =left;i<=right;i++)
+        sum=sum+nums[i];
+        return sum;
+    }
+}
+------------------------------------------------------------------------------------
