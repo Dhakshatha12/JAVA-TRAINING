@@ -1,0 +1,558 @@
+//LC - 933. Number of Recent Calls
+
+class RecentCounter {
+
+    Queue<Integer> q;
+
+    public RecentCounter() {
+        q = new LinkedList<>();
+    }
+    
+    public int ping(int t) {
+        q.add(t);
+
+        while (q.peek() < t - 3000) {
+            q.poll();
+        }
+
+        return q.size();
+    }
+}
+-----------------------------------------------------------------------------------------------
+// LC - 1396. Design Underground System
+
+
+class UndergroundSystem {
+
+    HashMap<Integer, Pair> checkInMap;
+    HashMap<String, int[]> travelMap;
+
+    public UndergroundSystem() {
+        checkInMap = new HashMap<>();
+        travelMap = new HashMap<>();
+    }
+    
+    public void checkIn(int id, String stationName, int t) {
+        checkInMap.put(id, new Pair(stationName, t));
+    }
+    
+    public void checkOut(int id, String stationName, int t) {
+        
+        Pair p = checkInMap.get(id);
+
+        String route = p.station + "-" + stationName;
+
+        int time = t - p.time;
+
+        int[] data = travelMap.getOrDefault(route, new int[]{0, 0});
+
+        data[0] += time;
+        data[1]++;
+
+        travelMap.put(route, data);
+
+        checkInMap.remove(id);
+    }
+    
+    public double getAverageTime(String startStation, String endStation) {
+        
+        String route = startStation + "-" + endStation;
+
+        int[] data = travelMap.get(route);
+
+        return (double) data[0] / data[1];
+    }
+
+    class Pair {
+        String station;
+        int time;
+
+        Pair(String station, int time) {
+            this.station = station;
+            this.time = time;
+        }
+    }
+}
+
+----------------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      LinkedHashSet<String> names = new LinkedHashSet<>();
+
+      names.add("Arun");
+      names.add("Bala");
+      names.add("charan");
+      names.add("Arun");//duplicate
+      names.add("david");
+  
+      System.out.println(names);
+      for(String s:names)
+      System.out.println(s+ " ");
+    }
+}
+
+OUTPUT:
+[Arun, Bala, charan, david]
+Arun 
+Bala 
+charan 
+david 
+--------------------------------------------------------------------------------
+
+OBJECT INSTANTIATION 
+
+>>> Java does not support pointer . Instead it uses reference
+--------------------------
+
+JVM - contains two types of memory
+1.Stack memory
+2.Heap Memory
+-------------------------------------
+STACK:
+
+>STORES- local variable,method calls
+>ACCESS- only current thread
+>SPEED- Fast
+>SIZE- smaller
+>LIFE- Ends when method ends
+>MANAGEMENT- automatic(LIFO)
+
+
+HEAP:
+
+>STORES- Objects , instance, variables 
+>ACCESS- shared among all threads 
+>SPEED- slower
+>SIZE- larger
+>LIFE- Exist until GC removes
+>MANAGEMENT- Garbage Collectors
+--------------------------------------------------------------------------------------
+EXAMPLE 
+
+import java.util.*;
+
+class Emp
+ {
+int empno=1001;
+String ename ="XYZ";
+}
+class Main{
+    public static void main(String[] args) {
+   
+    Emp e = new Emp();
+    System.out.println(e);
+    System.out.println(e.empno);
+    System.out.println(e.ename);
+    System.out.println(e);
+   System.out.println(new Emp().empno);
+    System.out.println(new Emp().ename);
+System.out.println(new Emp());
+  System.out.println(new Emp());
+
+    }
+}
+
+OUTPUT:
+Emp@1dbd16a6
+1001
+XYZ
+Emp@1dbd16a6
+1001
+XYZ
+Emp@7ad041f3
+Emp@251a69d7
+--------------------------------------------------------------------------
+CONSTRUCT - IF CLASS NAME AND METHOD NAME IS SAME 
+
+EXAMPLE :
+
+import java.util.*;
+
+class Emp
+ {
+int empno;//instance variable 
+String ename;// instance variable
+
+public Emp()//default constructor
+{
+  System.out.println("From default constructor");
+}
+public Emp(int empno, String ename)//parameterized constructor(-USES this. )
+{
+  this.empno=empno;
+  this.ename=ename;
+}
+void display()//default method
+{
+     System.out.println(empno);
+    System.out.println(ename);
+}
+}
+class Main{
+    public static void main(String[] args) {
+   
+    Emp e = new Emp();
+    e=new Emp(1001,"ABC");
+    e.display();
+
+    }
+}
+
+OUTPUT:
+From default constructor
+1001
+ABC
+--------------------------------------------------------
+In C language - auto,static.extern,register
+>storage classes based on memory.
+>can use any datatype
+---------------------------------------------------------
+STATIC
+
+>In JAVA only supports - STATIC
+>THE COMPILER WILL NOT CREATE AN OBJECT TO EXECUTE A METHOD SO THE STATIC JEYWORD IS USED FOR EASY ACCESSING  
+>we can use static before a variable , a method, a class, and before a block
+>static allows to retain a value or method throughout the program.
+>A static method can use only static variable
+--------------------------------------------------------------------------------
+EXAMPLE:
+
+import java.util.*;
+
+class Main{
+  static int i=100;
+  static void meth()
+  {
+    System.out.println("i is : " +i);
+  }
+  static{
+    System.out.println("Static Block");//STATIC BLOCK EXECUTES FIRST 
+  }
+    public static void main(String[] args) {//PREDEF STATIC METHOD
+   meth();
+    }
+}
+
+OUTPUT:
+Static Block
+i is : 100
+-----------------------------------------------------------------------------------
+
+//DEFAULT VALUE
+
+EXAMPLE:
+
+import java.util.*;
+
+class Main{
+  static int i;
+  static char ch;
+  static String str;
+  static float f;
+    public static void main(String[] args) {
+      System.out.println("Default i value : " +i);
+      System.out.println("Default character  value : " +ch);
+      System.out.println("Default string value : " +str);
+      System.out.println("Default float value : " +f);
+
+    }
+}
+OUTPUT:
+Default i value : 0
+Default character  value : 
+Default string value : null
+Default float value : 0.0
+---------------------------------------------------------------------
+TYPES OF CONSTRUCTOR:
+
+1.DEFAULT CONSTRUCTOR
+2.PARAMETERIZED CONSTRUCTOR
+3.PRIVATE CONSTRUCTOR
+4.COPY CONSTRUCTOR
+5.CONSTRUCTOR CHAINING
+----------------------------------------------------------------------
+EXAMPLE:
+
+import java.util.*;
+class Emp{
+  String ename;
+  int eno;
+  public Emp()//STEP 3
+  {
+    this(1001,"ABC");
+    System.out.println("From Default Constructor");
+  }
+  public Emp(int eno , String ename)//STEP 4
+  {
+     System.out.println("Emp no : " +eno);
+     System.out.println("Emp Name : " +ename);
+    this(200000);
+
+  }
+  public Emp(int sal){//STEP 5
+ System.out.println("Salary : " +sal);//STEP 6
+  }
+  }
+class Main{
+    public static void main(String[] args) {//STEP 1 - PREDEF STATIC METHOD
+      Emp e = new Emp();//STEP 2
+
+    }
+}
+
+OUTPUT:
+Emp no : 1001
+Emp Name : ABC
+Salary : 200000
+From Default Constructor
+----------------------------------------------------------------------------------------------
+
+//CONSTRUCTOR CHAINING
+>this method is used to pass value to current class constructor.
+-------------------------------------------------------------------------
+
+// ATM EXAMPLE
+
+import java.util.*;
+
+class ATM
+{
+static int p;
+public ATM()
+{ 
+System.out.print("Welcome Ur Name .... "); 
+}
+
+public ATM(int p)
+{ 
+ this.p=p; 
+}
+
+
+public ATM(int Amt,char T)
+{
+if(T=='W')
+{
+    if(Amt>this.p){
+        System.out.println("Insufficient Balance");
+    }else{
+  
+this.p=this.p-Amt;
+System.out.println("You have Withdrawn : " + Amt + " Rs/-");
+    }
+}
+else if(T=='D')
+{
+this.p=this.p+Amt;
+System.out.println("You have Deposited: " + Amt + " Rs/-");
+}
+}
+public ATM(char T)
+{
+System.out.println("Balance Amount is : " + this.p);
+}
+}
+
+class AtmConstructor
+{
+static ATM d;
+static int n,P=0;
+
+static void options()
+{
+System.out.println("\n\t Select One Option : \n\t 1. Deposit \n\t 2. Withdraw  \n\t 3. Balance \n\t 4. Quit");
+Scanner sc=new Scanner(System.in);
+n=sc.nextInt();
+
+if(n==1)
+{
+System.out.print("\nEnter Amount to Deposit  :  ");
+P=sc.nextInt();
+d=new ATM(P,'D');
+options();
+}
+else if(n==2)
+{
+System.out.print("\nEnter Amount to Withdraw : ");
+P=sc.nextInt();
+d=new ATM(P,'W');
+options();
+}
+
+else if(n==3)
+{
+d=new ATM('B');
+options();
+}
+
+else if(n==4)
+{
+System.exit(0);
+}
+}
+
+public static void main(String args[])
+{
+ATM d;
+Scanner sc=new Scanner(System.in);
+
+d=new ATM();
+
+System.out.print("\nEnter Principle Amount  : ");
+P=sc.nextInt();
+d=new ATM(P);
+
+options();
+}
+}
+
+OUTPUT:
+Welcome Ur Name .... 
+Enter Principle Amount  : 1000
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+1
+
+Enter Amount to Deposit  :  500
+You have Deposited: 500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+3
+Balance Amount is : 1500
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+2
+
+Enter Amount to Withdraw : 500
+You have Withdrawn : 500 Rs/-
+
+	 Select One Option : 
+	 1. Deposit 
+	 2. Withdraw  
+	 3. Balance 
+	 4. Quit
+4
+-----------------------------------------------------------------------------------------------------
+
+---- COPY CONSTRUCTOR----
+
+EXAMPLE:
+
+import java.util.*;
+class Emp{
+  String ename;
+  int sal;
+  public Emp(String ename , int sal)//two parameter const
+  {
+  this.ename=ename;
+  this.sal=sal;
+
+  }
+  public Emp(Emp obj)//constr parameter-copy constructor Emp,Emp same
+  {
+     ename="Mr. " +obj.ename;
+     sal=obj.sal +5000;
+  }
+  void showData(){
+    System.out.println(" Emp Name : " +ename);
+    System.out.println("Salary : " +sal);
+  }
+  }
+  
+public class Main{
+    public static void main(String[] args) {
+      Emp e1 = new Emp("ABC" , 1500000);//STEP 2
+      e1.showData();
+
+       Emp e2 = new Emp(e1);
+       e2.showData();
+    }
+
+}
+
+OUTPUT:
+ Emp Name : ABC
+Salary : 1500000
+ Emp Name : Mr. ABC
+Salary : 1505000
+---------------------------------------------------------------------------------------
+//LC - 304. Range Sum Query 2D - Immutable
+
+class NumMatrix {
+    int res[][];
+    public NumMatrix(int[][] matrix) {
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        res=new int[rows+1][cols+1];
+        for(int i=1;i<=rows;i++){
+            for(int j =1;j<=cols;j++){
+                res[i][j]=matrix[i-1][j-1]+res[i-1][j] + res[i][j-1] - res[i-1][j-1];
+            }
+        }
+    }
+    
+    public int sumRegion(int row1, int col1, int row2, int col2) {
+        return res[row2+1][col2+1]-res[row1][col2+1]-res[row2+1][col1]+res[row1][col1];
+    }
+}
+OUTPUT:
+Input
+["NumMatrix","sumRegion","sumRegion","sumRegion"]
+[[[[3,0,1,4,2],[5,6,3,2,1],[1,2,0,1,5],[4,1,0,1,7],[1,0,3,0,5]]],[2,1,4,3],[1,1,2,2],[1,2,2,4]]
+Output
+[null,8,11,12]
+----------------------------------------------------------------------------------------------
+//LC - 1472. Design Browser History
+
+class BrowserHistory {
+ArrayList<String>history;
+int cur;
+    public BrowserHistory(String homepage) {
+        history = new ArrayList<>();
+        history.add(homepage);
+        cur=0;
+    }
+    
+    public void visit(String url) {
+        while(history.size()>cur+1)
+        {
+            history.remove(history.size()-1);
+        }
+        history.add(url);
+        cur++;
+    }
+    
+    public String back(int steps) {
+        cur=Math.max(0,cur-steps);
+        return history.get(cur);
+    }
+    
+    public String forward(int steps) {
+        cur=Math.min(history.size()-1,cur+steps);
+          return history.get(cur);
+    }
+}
+
+/**
+ * Your BrowserHistory object will be instantiated and called as such:
+ * BrowserHistory obj = new BrowserHistory(homepage);
+ * obj.visit(url);
+ * String param_2 = obj.back(steps);
+ * String param_3 = obj.forward(steps);
+ */
+------------------------------------------------------------------------------------------
