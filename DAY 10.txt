@@ -1,0 +1,663 @@
+//LC - 29. Divide Two Integers
+
+
+class Solution {
+    public int divide(int dividend, int divisor) {
+
+        // Handle overflow case
+        if (dividend == Integer.MIN_VALUE && divisor == -1) {
+            return Integer.MAX_VALUE;
+        }
+
+        // Determine the sign
+        boolean negative = (dividend < 0) ^ (divisor < 0);
+
+        // Converting to long to avoid integer overflow
+        long a = Math.abs((long) dividend);
+        long b = Math.abs((long) divisor);
+
+        long quotient = 0;
+
+        // Subtract the largest possible multiples
+        while (a >= b) {
+            long temp = b;
+            long multiple = 1;
+
+            while (a >= (temp << 1)) {
+                temp <<= 1;
+                multiple <<= 1;
+            }
+
+            a -= temp;
+            quotient += multiple;
+        }
+
+        // Apply the sign
+        if (negative) {
+            quotient = -quotient;
+        }
+
+        return (int) quotient;
+    }
+}
+
+--------------------------------------------------------------------------------------------------------
+//LC - 8. String to Integer (atoi)
+
+class Solution {
+    public int myAtoi(String s) {
+        s = s.trim();
+        if (s.isEmpty()) {
+            return 0;
+        }
+
+        int ans = 0, i = 0;
+        boolean neg = s.charAt(0) == '-';
+        boolean pos = s.charAt(0) == '+';
+
+        if (neg || pos) {
+            i++;
+        }
+
+        while (i < s.length() && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
+
+            if (ans > Integer.MAX_VALUE / 10 || (ans == Integer.MAX_VALUE / 10 && digit > Integer.MAX_VALUE % 10)) {
+                return neg ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+            }
+
+            ans = ans * 10 + digit;
+            i++;
+        }
+
+        return neg ? -ans : ans;
+    }
+}
+-------------------------------------------------------------------------------------------------------------
+
+TYPES OF CLASSES IN JAVA
+
+1.Concrete Class
+2.Abstract Class
+3.Final Class
+4.Singleton Class
+5.Anonymous Class
+6.Nested Class
+7.Private Class
+8.Static Class
+------------------------------------------------------------------------
+
+// ABSTRACT CLASS EXAMPLE:
+
+import java.util.*;
+
+abstract class Emp{
+  void display(){
+    System.out.println("From Method");
+  }
+}
+class Manager extends Emp{}
+
+public class Main {
+    public static void main(String[] args) {
+     Manager e = new Manager();
+     e.display();    
+    }
+}
+OUTPUT:
+From Method
+-----------------------------------------------------
+// FINAL CLASS EXAMPLE:
+
+import java.util.*;
+
+final class Emp{
+  void display(){
+    System.out.println("From Method");
+  }
+}
+class Manager //extends Emp
+{}
+
+public class Main {
+    public static void main(String[] args) {
+     Emp  e = new Emp();
+     e.display();    
+    }
+}
+OUTPUT:
+From Method
+
+--------------------------------------------------------
+// SINGLETON CLASS - ONE ADDRESS EXAMPLE: INTRODUCED FROM 8 VERSION
+
+
+import java.util.*;
+
+ class Emp{
+    private static Emp e = new Emp();//creating reference
+    public static Emp getReference()// here the return type is Emp which is a class name - it will return by object or ref variable
+    {
+      return e;
+    }
+    public static void method(){
+      System.out.println("Method for singleton");
+    }
+  }
+
+public class Main {
+    public static void main(String[] args) {
+     Emp  e =Emp.getReference();
+     e.method();    
+    }
+}
+
+OUTPUT:
+Method for singleton
+---------------------------------------------------------------------------
+// SINGLETON CLASS - ONE ADDRESS EXAMPLE: AT JAVA VERSION 8
+
+import java.util.*;
+
+ class Emp{
+    private static Emp e = new Emp();//creating reference
+    public static Emp getReference()// here the return type is Emp which is a class name - it will return by object or ref variable
+    {
+      System.out.println("Reference : " + e );
+      return e;
+    }
+    public static void method(String dept){
+      System.out.println("Method for singleton - dept : " +dept);
+    }
+  }
+
+public class Main {
+    public static void main(String[] args) {
+     Emp  e =Emp.getReference();
+     e.method("Sales dept");
+
+      Emp  e1 =Emp.getReference();
+     e1.method("Purchase dept");      
+    }
+}
+
+OUTPUT:
+
+Reference : Emp@1dbd16a6
+Method for singleton - dept : Sales dept
+Reference : Emp@1dbd16a6
+Method for singleton - dept : Purchase dept
+----------------------------------------------------------------------------------
+// ANONYMOUS CLASS EXAMPLE:
+
+import java.util.*;
+
+ class Emp{
+    void method()
+    {
+      System.out.println(" From Anonymous class ");
+    }
+
+  }
+
+public class Main {
+    public static void main(String[] args) {
+     new Emp().method();//No need to create reference variable . but can use only once.   
+    }
+}
+
+OUTPUT:
+From Anonymous class 
+-----------------------------------------------------------------------------------------------
+
+// NESTED CLASS 
+
+import java.util.*;
+
+ class Dept//nested class - dept - outer class
+ {
+  private class stu // inner class 
+  {
+    public void print()
+    {
+      System.out.print("Student Details");
+    }
+  }
+  void display_stu(){
+    stu s = new stu();
+    
+      s.print();
+  }
+  }
+
+public class Main {
+    public static void main(String[] args) {
+   Dept d = new Dept();
+   d.display_stu();
+    }
+  }
+ 
+OUTPUT:
+
+Student Details
+------------------------------------------------------------------------------
+
+ STATIC CLASS - INNER CLASS ONLY
+
+class Dept {
+    private static String msg = "Ststic msg";
+    private String msg1 = "Non Ststic and Ststic msg";
+    public static class Manager {
+        public void printMessage() {
+            System.out.println (msg+"from Manager");
+        }
+    }
+    public class Emp {
+        public void display() {
+            System.out.println (msg+"from Emp");
+            System.out.println (msg1+"from Emp");
+        }
+    }
+}
+ public class Main {
+    public static void main (String args[]) {
+        Dept.Manager m = new Dept.Manager();
+        m.printMessage();
+        Dept d = new Dept();
+        Dept.Emp e = d.new Emp();
+        e.display();
+    }
+}
+----------------------------------------------------------------------------
+
+
+1) Nested static class doesn’t need reference of Outer class,
+ but Non-static nested class or Inner class requires Outer class reference.
+
+2) Non-static nested class can access both static and non-static members of Outer class. 
+A static class cannot access non-static members of the Outer class. 
+It can access only static members of Outer class.
+
+-----------------------------------------------------------------------------------------------
+
+ PACKAGES :
+
+1.Predefined
+	Mostly used packages : lang(default) , util, io, net, awt, applet (out dated)
+
+2.User Defined
+	> A Packages contains sub packages,class,sub class, method, constructor, variable declaration, interface, Enum, constant values
+	> in java packages are refer a folder 
+
+import- KEYWORD
+java- PACKAGE (FOLDER)
+util- SUBPACKAGE
+Scanner- CLASS
+
+-------------------------------------------------------------------------------
+
+package zoho;
+
+public class Tech{
+  public void display(){
+    System.out.println("Java lang");
+    System.out.println("Python lang ");
+  }
+}
+
+//Create a folder name zoho and save this file within zoho folder named Tech.java
+//within zoho folder named Tech.java
+
+import zoho.Tech;
+
+class Main{
+    public static void main (String args[]) {
+      Tech t = new Tech();
+      t.display();
+    }
+}
+//save this file out of zoho folder named Main.java
+-----------------------------------------------------------------------------------------------------
+
+ACCESS SPECIFIERS:
+
+1.private
+2.public
+3.protected
+4.default
+------------------------------------
+
+Visibility Comparison
+
+
+Modifier	Same Class	Same Package	Subclass (Different Package)	World (Everywhere)
+
+private		    Yes       	   No	   	       No				No
+
+default (no keyword)	Yes	   Yes			No				No
+
+protected		Yes	    Yes          	Yes	                         No
+ 
+public	                 Yes	    Yes  	        Yes	                         Yes
+
+-------------------------------------------------------------------------------------------------------------
+
+// EXAMPLE:
+
+import java.util.*;
+
+class A{
+  int def1=100;
+  private int pri1=100;
+  protected int pro1=100;
+  public int pub1=100;
+  void displayA(){
+    System.out.println("Default :" +def1);
+    System.out.println("Private  :" +pri1);
+    System.out.println("Protected :" +pro1);
+    System.out.println("Public :" +pub1);
+  }
+}
+
+public class Main {
+    public static void main(String[] args) {
+      A a=new A();
+      a.displayA();
+    }
+}
+
+OUTPUT:
+
+Default :100
+Private  :100
+Protected :100
+Public :100
+
+---------------------------------------------------------------------------------------------------
+
+import java.util.*;
+
+class A{
+  int def1=100;
+  private int pri1=100;
+  protected int pro1=100;
+  public int pub1=100;
+  void displayA(){
+    System.out.println("Default :" +def1);
+    //System.out.println("Private  :" +pri1);
+    System.out.println("Protected :" +pro1);
+    System.out.println("Public :" +pub1);
+  }
+}
+class B extends A{
+   void displayB(){
+    System.out.println("Default :" +def1);
+    //System.out.println("Private  :" +pri1);
+    System.out.println("Protected :" +pro1);
+    System.out.println("Public :" +pub1);
+  }
+}
+class C{
+  void displayC()// same packages non sub class
+  {
+    A obja=new A();
+    System.out.println("Default :" +obja.def1);
+   // System.out.println("Private  :" +obja.pri1);//ERROR
+    System.out.println("Protected :" +obja.pro1);
+    System.out.println("Public :" +obja.pub1);
+  }
+}
+ class Main {
+    public static void main(String[] args) {
+      System.out.println("-----A Class-----");
+      A a=new A();
+      a.displayA();
+      System.out.println("-----B Class-----");
+      B b=new B();
+      b.displayB();
+      System.out.println("-----C Class-----");
+      C c =new C();
+      c.displayC();
+    }
+}
+
+OUTPUT:
+-----A Class-----
+Default :100
+Protected :100
+Public :100
+-----B Class-----
+Default :100
+Protected :100
+Public :100
+-----C Class-----
+Default :100
+Protected :100
+Public :100
+-----------------------------------------------------------------------
+
+GETTER / SETTER METHOD 
+
+>Getter method used to read a private value.
+>Setter method used to update / display a variable value. 
+>we use getter / setter to achieve encapsulation.
+___________________________________________________________
+
+ENCAPSULATION:
+
+Encapsulation is a mechanism of wrapping the data (variables) and methods.
+
+ABSTRACTION:
+
+>Abstract is getting exposure of essential information and hiding the important data from user.
+>Without abstraction there is no use of encapsulation 
+>Both are binding each other.
+
+ABSTRACTION IN TWO WAYS:
+
+1.abstract classes and interfaces
+
+
+_______________________________________________________________
+
+import java.util.*;
+
+class Student
+{
+  private String name;
+  private int age;
+  public String getName(){
+    return name;
+  }
+  public void setName(String name){
+    this.name=name;
+  }
+  public int getAge(){
+    return age;
+  }
+  public void setAge(int age){
+    this.age=age;
+}
+}
+public class Main {
+    public static void main(String[] args) {
+      Student s= new Student();
+      s.setName("Rohit");
+      s.setAge(18);
+      System.out.println("Name is : " +s.getName());
+      System.out.println("Age is : " +s.getAge());
+      
+    
+ }
+}
+
+OUTPUT:
+Name is : Rohit
+Age is : 18
+-----------------------------------------------------------------------------------------
+// EXAMPLE:
+
+
+import java.util.*;
+class Student
+{
+private String name;
+private int age;
+public String getName() {
+return name;
+}
+public void setName(String name) {
+this.name = name;
+}
+public int getAge() {
+return age;
+}
+public void setAge(int age) {
+this.age = age;
+}
+}
+class Main 
+{
+public static void main(String args[])
+{
+Scanner sc=new Scanner(System.in);
+System.out.print("Enter No : ");
+int a=sc.nextInt();
+Student stu[]=new Student[a];
+sc.nextLine();
+for(int i=0;i<a;i++){
+System.out.print("\nEnter Name : ");
+String name=sc.nextLine();
+System.out.print("Enter Age : ");
+int age=sc.nextInt();
+sc.nextLine();
+stu[i]=new Student();//new reference for every index
+stu[i].setName(name);
+stu[i].setAge(age);
+}
+for(int i=0;i<a;i++){
+System.out.println("Name is: " + stu[i].getName());
+System.out.println("Age is: " + stu[i].getAge());
+}
+}
+}
+
+OUTPUT:
+Enter No : 2
+
+Enter Name : dhachu
+Enter Age : 19
+
+Enter Name : dhanu
+Enter Age : 18
+Name is: dhachu
+Age is: 19
+Name is: dhanu
+Age is: 18
+__________________________________________________________________________________________
+
+// LC - 1352. Product of the Last K Numbers
+
+class ProductOfNumbers {
+ArrayList<Integer> lst;
+    public ProductOfNumbers() {
+        lst=new ArrayList<>();
+        lst.add(1);
+    }
+    
+    public void add(int num) {
+        if(num==0)//for hidden test case
+        {
+            lst.clear();
+            lst.add(1);
+        }
+        else
+        {
+            int last=lst.get(lst.size()-1);
+            lst.add(last*num);
+        }
+    }
+    
+    public int getProduct(int k) {
+        int n =lst.size();
+        if(k>=n)
+        {
+            return 0;
+        }
+        return lst.get(n-1)/lst.get(n-k-1);
+    }
+}
+
+/**
+ * Your ProductOfNumbers object will be instantiated and called as such:
+ * ProductOfNumbers obj = new ProductOfNumbers();
+ * obj.add(num);
+ * int param_2 = obj.getProduct(k);
+ */
+
+---------------------------------------------------------------------------------------------------
+//LC - 3959. Check Good Integer
+
+
+class Solution {
+    public boolean checkGoodInteger(int n) {
+        int digsum=0 , sqsum=0;
+        while(n>0){
+            int dig=n%10;
+            digsum+=dig;
+            sqsum+=dig*dig;
+            n=n/10;
+        }
+        return sqsum-digsum>=50;
+    }
+}
+
+OUTPUT:
+
+Input
+n =1000
+Output=false
+----------------------------------------------------------------------------------
+
+I=1
+V=5
+IX=9
+X=10
+L=50
+XC=90
+C=100
+D=500
+CM=900
+M=1000
+
+___________________________________________________________________
+
+13. ROMAN TO INTEGER
+
+class Solution {
+    public int romanToInt(String s) {
+        HashMap<Character,Integer> map=new HashMap<>();
+        map.put('I',1);
+        map.put('V',5);
+        map.put('X',10);
+        map.put('L',50);
+        map.put('C',100);
+        map.put('D',500);
+        map.put('M',1000);
+        int res=0;
+        for(int i=0;i<s.length();i++)
+        {
+            int curr=map.get(s.charAt(i));
+            if(i+1<s.length()&&curr<map.get(s.charAt(i+1))){
+                res=res-curr;
+            }
+            else{
+                res=res+curr;
+            }
+        }
+        return res;
+    }
+}
+-------------------------------------------------------------------------------
+
+
