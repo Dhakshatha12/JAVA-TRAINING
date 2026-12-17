@@ -1,0 +1,582 @@
+https://meet.google.com/ixh-ddzh-wfz
+
+//HOMEWORK
+// LC - 8. String to Integer (atoi)
+
+class Solution {
+    public int myAtoi(String s) {
+        s = s.trim();
+        if (s.isEmpty()) {
+            return 0;
+        }
+
+        int ans = 0, i = 0;
+        boolean neg = s.charAt(0) == '-';
+        boolean pos = s.charAt(0) == '+';
+
+        if (neg || pos) {
+            i++;
+        }
+
+        while (i < s.length() && Character.isDigit(s.charAt(i))) {
+            int digit = s.charAt(i) - '0';
+
+            if (ans > Integer.MAX_VALUE / 10 || (ans == Integer.MAX_VALUE / 10 && digit > Integer.MAX_VALUE % 10)) {
+                return neg ? Integer.MIN_VALUE : Integer.MAX_VALUE;
+            }
+
+            ans = ans * 10 + digit;
+            i++;
+        }
+
+        return neg ? -ans : ans;
+    }
+}
+------------------------------------------------------------------------
+//HOMEWORK
+// LC - 14. Longest Common Prefix
+
+class Solution {
+    public String longestCommonPrefix(String[] v) {
+        StringBuilder ans = new StringBuilder();
+        Arrays.sort(v);
+        String first = v[0];
+        String last = v[v.length-1];
+        for (int i=0; i<Math.min(first.length(), last.length()); i++) {
+            if (first.charAt(i) != last.charAt(i)) {
+                return ans.toString();
+            }
+            ans.append(first.charAt(i));
+        }
+        return ans.toString();
+    }
+}
+---------------------------------------------------------------------------
+LC - 1108. Defanging an IP Address
+
+class Solution {
+    public String defangIPaddr(String address) {
+        return address.replace(".","[.]");
+    }
+}
+
+OUTPUT:
+Input
+address ="255.100.50.0"
+Output="255[.]100[.]50[.]0"
+---------------------------------------------------------------------------
+// Coding Standard
+// JRE , JVM
+
+--------------------------------------------------------------------------------
+JVM- Java Virtual Machine
+> Creates a class file  
+JRE- Java Runtime Env
+> Runs the class file 
+-----------------------------
+Java supports sand box security 
+>no manual correction in .class file
+------------------------------------------------------------------------
+Wrapper Class
+>Introduced from java version 5.
+>All datatypes has a separate class named wrapper class.
+>It has some predefined methods.
+>All wrapper class are stored in 
+  Datatype                     Wrapper Class
+int                           Integer
+float                         Float
+char                          Character
+double                        Double
+byte                          Byte
+short                         Short
+boolean                       Boolean
+
+--------------------------------------------------
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc =new Scanner(System.in);
+      System.out.println("Enter a: ");
+      String a =sc.next();
+
+      System.out.println("Enter b: ");
+      String b =sc.next();
+
+      String Ans=a+b;// concate
+      System.out.println("Answer : " +Ans );
+
+
+    }
+}
+
+Enter a: 
+4
+Enter b: 
+22
+Answer : 422
+---------------------------------------------------
+LC - 443. String Compression
+
+class Solution {
+    public int compress(char[] chars) {
+        int i =0;
+        int idx=0;
+        while(i<chars.length)
+        {
+            char ch=chars[i];
+            int cnt=0;
+            while(i<chars.length && chars[i]==ch)
+        {
+            cnt++;
+            i++;
+        }
+        chars[idx++]=ch;
+        if(cnt>1){
+            String s =String.valueOf(cnt);
+            for(int j=0; j<s.length();j++)
+            {
+                chars[idx++]=s.charAt(j);
+            }
+        }   
+        }
+        return idx;
+    }
+}
+
+OUTPUT:
+Input
+chars =["a","a","b","b","c","c","c"]
+Output=["a","2","b","2","c","3"]
+
+--------------------------------------------
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc =new Scanner(System.in);
+      System.out.println(Integer.sum(10,20));
+      System.out.println(Integer.max(10,20));
+      System.out.println(Integer.min(10,20));
+
+
+    }
+}
+
+OUTPUT:
+30
+20
+10
+-------------------------------------------------------------------------------
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String args[])//args is an array object
+     {
+      System.out.println(args[1].charAt(1));
+    }
+}
+------------------------------------------------------------------------------
+
+>Wrapper class used to convert a primitive types into object.
+>Wrapper primitive contentinto object is called boxing.
+>The reverse process(i.e Object to primitive types) is called unboxing.
+>Auto unboxing
+ No need to call methods to unboxing
+>Auto widening - The data is automatically convert from byte to short, short to int, int to long, long to float, float to double.
+
+EXAMPLE OF AUTO WIDENING:
+short s=10;
+int i=s:
+
+EXAMPLE OF TYPE CASTING:
+int i =0;
+short s=(short)i;
+-------------------------------------------------------------------------------
+//AUTOBOXING
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String args[])//args ia an array object
+     {
+      System.out.println("Auto boxing : ");
+      Integer i1 = new Integer(15);//Assigning into object
+      int i=i1;//primitive type
+      System.out.println(i);
+
+      Float f1= new Float(12.50f);
+      float f=f1;
+      System.out.println(f);
+
+      Character c1=new Character('N');
+      char c=c1;
+      System.out.println(c);
+   
+    }
+}
+
+OUTPUT:
+
+Auto boxing : 
+15
+12.5
+N
+---------------------------------------------------------------------------
+CONSTRUCTOR
+What is constructor?
+>If a class name and method name are same , the method name is constructor 
+>Whenever create object to that class, constructor invoke automatically.
+>We no need to call a constructor.
+>If you call a constructor, it returns error.
+>By default constructor is public.
+>Don't use any return type to a constructor.
+-----------------------------------------------------------------------------
+>Every wrapper class has 2 constructor
+>frist constructor parameter datatype is int 
+>second constructor parameter is String class
+>But character wrapper class has only one constructor
+>Float has three constructor 1) int 2)  String 3) Double
+----------------------------------------------------------------------------
+//NARROWING
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String args[])//args ia an array object
+     {
+      int i=0;
+      long l =0L;
+      float f=0.0f;
+      double d=0.0D;
+
+      System.out.println("Narrowing");
+      Float f1= new Float("23.50");//CALLING CONSTRUCTOR
+      i=f1.intValue();
+      System.out.println(i);
+   
+      //STORE A DOUBLE STRING TYPE INTO A LONG PRIMITIVE TYPE
+      Double d1=new Double("25.50123");//calling constructor
+      l=d1.longValue();
+      System.out.println(l);
+    }
+}
+
+OUTPUT:
+Narrowing
+23
+25
+-----------------------------------------------------------------------------------
+
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String args[])//args ia an array object
+     {
+
+      Integer i1=new Integer(100);
+      Integer i2=new Integer("100");
+
+      Float f1=new  Float(100.50f);
+      Float f2=new  Float("100.50");
+      Float f3=new  Float(100.50d);
+
+      Double d1=new Double(100.50);
+      Double d2=new Double("100.50d");
+
+      Character c1=new Character('N');
+      Character c22=new Character("NGP:");//RETURNS ERROR
+
+      
+    }
+}
+----------------------------------------------------------------------------------
+
+LC - 66. Plus One
+
+class Solution {
+    public int[] plusOne(int[] digits) {
+       for(int i =digits.length-1;i>=0;i--) {
+        if(digits[i] < 9){
+            digits[i]++;
+            return digits;
+        }
+        digits[i]=0;
+       }
+       int res[]= new int[digits.length + 1];
+       res[0] = 1;
+       return res;
+    }
+}
+
+Input
+digits =[1,2,3]
+Output=1,2,4]
+--------------------------------------------------------------------------------------
+
+EXCEPTIONAL HANDLING:
+
+TYPES OF ERROR:
+ I. COMPILE TIME ERROR:
+ 1. Missing semicolon.
+2. Missing brackets in classes or methods.
+3. Missing double quotes in strings.
+4. Use of undeclared variables.
+5. Incompatible types in assignments/initialization.
+6. Bad reference to objects.
+7. Use of = in place of ==operator.
+8. An attempt to access a nonexisting file(FileNotFoundException).
+
+II.Run-time Error:
+ Sometimes a program may compile successfully creating the .clas file but may not run properly.
+Such programs may produce wrong results due to wrong logic. 
+1. Dividing by zero(ArithmeticException).
+2. Accessing an element that is out of bounds of an array (ArrayIndexOutOfBoundsException).
+3. Trying to store a value an array of an incompatible class or type(ArrayStoreException).
+4. Passing a parameter that is not a valid range or value for a method.
+5. Converting invalid string to a number.*/
+
+III.LOGICAL:
+AGE>125
+AVERAGE>100
+----------------------------------------------------------------------
+
+KEYWORD:
+try
+catch
+finally
+throw
+throws
+------------------------------------------------------------------------------
+// EXCEPTION PRGM
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      Scanner sc =new Scanner(System.in);
+      System.out.println("Enter no: ");
+      int a = sc.nextInt();
+      try{
+      int c=a/0;
+      System.out.println("Ans1 : " +c);
+      }
+      catch(Exception ex){
+      System.out.println(ex.getMessage());//INFORMATION
+      int c=a/2;
+      System.out.println("Ans2 : " +c);
+
+      }
+      System.out.println("Hello...");
+    }
+}
+
+//EXCEPTION PREDEF CLASS
+
+OUTPUT:
+Enter no: 
+6
+/ by zero
+Ans2 : 3
+Hello...
+---------------------------------------------------------------------------------------
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int invalid=0,valid=0,num;
+      for( int i=0;i<args.length;i++){
+        try{
+        num=Integer.parseInt(args[i]);
+        valid++;
+        }
+        catch(Exception ex)
+        {
+          invalid++;
+          continue;
+        }
+      }
+      System.out.println("Valid Numbers : " +valid);
+      System.out.println("Invalid Numbers : " +invalid);
+    }
+}
+
+OUTPUT:
+Valid Numbers : 0
+Invalid Numbers : 0
+---------------------------------------------------------------------------------
+
+MULTIPLE CATCH:
+
+//program
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int invalid=0,valid=0,num;
+      for( int i=0;i<args.length;i++){
+        try{
+          int arr[] ={10,5};
+          int b=5;
+          int c=arr[0]/(arr[2]-b);
+          System.out.println("c is :" +c );
+        }
+        catch(ArrayIndexOutOfBoundsException ex)
+        {
+          System.out.println("Indexxxx Error");
+        }
+        catch(ArithmeticException ex){
+          System.out.println("Divide by zerooo error");
+        }
+      }
+    }
+}
+----------------------------------------------------------------------------------
+
+OUTPUT:
+c is :2
+AFTER CATCH BLOCK
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      
+        try{
+          int a=10;
+          int b=5;
+          int c=a/b;
+          System.out.println("c is :" +c );
+        }
+        catch(ArithmeticException ex){
+          System.out.println("Divide by zerooo error");
+        }
+        finally
+        {
+          System.out.println("AFTER CATCH BLOCK");
+        }
+      }
+    }
+------------------------------------------------------------------------------
+//PROGRAM
+import java.util.*;
+
+ class Main {
+ public static void main(String[] args) {
+      
+        try{
+          int age = 25;
+          if(age>=120){
+            throw new Exception("Invalid Ageeeeee...");
+          }
+          else{
+            System.out.println("Valid age");
+          }
+        }
+        catch(Exception ex){
+          System.out.println(ex.getMessage());
+        }
+        
+      }
+     }
+
+    OUTPUT:
+Valid age
+------------------------------------------------------------------------------------------------
+/*
+If method returns a value and also has try, catch and finally blocks in it, then following two rules need to follow.
+1) If finally block returns a value then try and catch blocks may or may not return a value.
+
+2) If finally block does not return a value then both try and catch blocks must return a value.
+
+-> If try-catch-finally blocks are returning a value according to above rules, then you should not keep any statements after finally block. Because they become unreachable and in Java.
+
+-> finally block overrides any return values from try and catch blocks.
+*/
+----------------------------------------------------------------------------------------------------
+
+//PROGRAM
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      char c = 'A';
+      System.out.println(c - '0');
+      c='a';
+      System.out.println(c - '0');
+      c='1';
+      System.out.println(c - '0');
+      c='A';
+      System.out.println(c - 'B');
+      c='a';
+      System.out.println(c - 'c');
+    }
+}
+
+OUTPUT:
+17
+49
+1
+-1
+-2
+-------------------------------------------------------------------------------------------------
+
+//String is an immutable class
+//StringBuilder and StringBuffer are mutable class - (can insert, delete and append)
+
+EXAMPLE:
+
+import java.util.*;
+
+public class Main {
+
+    public String addStrings(String num1 , String num2){
+      StringBuilder sb= new StringBuilder();
+      int i = num1.length()-1;
+      int j = num2.length()-1;
+      int c=0;
+
+      while(i>=0 || j>0 || c>0){
+        int v1=i>0?num1.charAt(i--)-'0':0;
+        int v2=j>0?num2.charAt(j--)-'0':0;
+       
+        int sum=v1+v2+c;
+        sb.append(sum%10);
+        c=sum/10;
+      }
+      return sb.reverse().toString();
+    }
+    }
+-------------------------------------------------------------------------------------------------------
+
+import java.util.*;
+
+public class Main {
+
+    public String addStrings(String a , String b){
+      int i = a.length()-1;
+      int j = b.length()-1;
+      int c=0;
+      StringBuilder sb= new StringBuilder();
+      while(i>=0 || j>=0 || c>0){
+        int sum=c;
+        if(i>=0){
+          sum+=a.charAt(i)-'0';
+          i--;
+        }if(j>=0){
+          sum+=a.charAt(j)-'0';
+          j--;
+      }
+      sb.append(sum%2);
+     c=sum/2;
+    }
+    return sb.reverse().toString();
+
+ }  }
+
+-------------------------------------------------------------------------------------
+
+
+
