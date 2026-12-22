@@ -1,0 +1,460 @@
+// HOMEWORK
+//LC - 149. Max Points on a Line
+
+class Solution {
+    public int maxPoints(int[][] points) {
+
+        int n = points.length;
+        int ans = 0;
+
+        if (n <= 2) return n;
+
+        // Pick every pair of points to form a line
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+
+                int count = 0;
+
+                int x1 = points[i][0];
+                int y1 = points[i][1];
+
+                int x2 = points[j][0];
+                int y2 = points[j][1];
+
+                // Check every point against this line
+                for (int k = 0; k < n; k++) {
+
+                    int x = points[k][0];
+                    int y = points[k][1];
+
+                    // Cross multiplication avoids division
+                    if ((y2 - y1) * (x - x1) ==
+                        (y - y1) * (x2 - x1)) {
+                        count++;
+                    }
+                }
+
+                ans = Math.max(ans, count);
+            }
+        }
+
+        return ans;
+    }
+}
+__________________________________________________________________________________________________
+// LC - 150. Evaluate Reverse Polish Notation
+
+
+class Solution {
+    long resolves(long a, long b, char Operator) {
+        if (Operator == '+') return a + b;
+        else if (Operator == '-') return a - b;
+        else if (Operator == '*') return a * b;
+        return a / b;
+    }
+
+    public int evalRPN(String[] tokens) {
+        Stack<Long> stack = new Stack<>();
+        int n = tokens.length;
+        for (int i = 0; i < n; i++) {
+            if (tokens[i].length() == 1 && tokens[i].charAt(0) < 48) {
+                long integer2 = stack.pop();
+                long integer1 = stack.pop();
+                char operator = tokens[i].charAt(0);
+                long resolvedAns = resolves(integer1, integer2, operator);
+                stack.push(resolvedAns);
+            } else {
+                stack.push(Long.parseLong(tokens[i]));
+            }
+        }
+        return stack.pop().intValue();
+    }
+}
+____________________________________________________________________________________________________
+Method Signature Rules (Java):
+1. Method name
+2. Number of arguments
+3. Types of arguments – Duplicate Method
+❌ Compiler error
+
+Method Overloading
+
+Same method name but:
+- Different number of arguments → ✅ Overloading
+- Same number of arguments but different types → ✅ Overloading
+
+Compiler Checking Order
+1. First checks method name.
+2. If same → checks number of arguments.
+3. If same → checks types of arguments.
+
+Important Notes
+- Return type does not matter for overloading.
+- Access modifiers (public, private, etc.) do not affect overloading.
+
+-------------------------------------------------------------------------------------
+
+INTERFACE 
+
+>java doesn't support multiple inheritance.
+>instead of it uses interface.
+>class implements interface.
+>interface extends interface.
+>can implements more than one interface for a class.
+>like that can implement an interface to more than one class.
+>interface has declarations and default method implementation (java version 8).
+
+---------------------------------------------------------------------------------------
+//EXAMPLE
+
+import java.util.*;
+
+interface Calculation{
+   int salcal(int sal);
+}
+class Emp implements Calculation
+{
+  public int salcal(int sal)
+
+  {
+    return sal+(sal*50/100);
+  }
+}
+class Manager implements Calculation
+{
+ public int salcal(int sal){
+    return sal+(sal*20/100);
+  }
+}
+ class Main {
+    public static void main(String args[]) {
+      Calculation c;
+      Emp e = new Emp();
+      Manager m = new Manager();
+      c=e;
+      System.out.println("Salary : " + c.salcal(30000));
+       c=m;
+      System.out.println("Salary : " + c.salcal(30000));
+    }
+}
+
+OUTPUT:
+Salary : 45000
+Salary : 36000
+-------------------------------------------------------------------------------------
+//EXAMPLE:
+
+import java.util.*;
+class student
+{
+int rollnumber;
+void getnumber(int n)
+{
+rollnumber=n;
+}
+void putnumber()
+{
+System.out.println("Roll Number : "+rollnumber);
+}
+}
+class Test extends student
+{
+float part1,part2;
+void getmarks(float m1,float m2)
+{
+part1=m1;
+part2=m2;
+}
+void putmarks()
+{
+System.out.println("Mark obtained");
+System.out.println("Part 1 = "+part1);
+System.out.println("Part 2 = "+part2);
+}
+}
+interface Sports
+{
+float sportwt=6.0F;
+//void putwt();
+}
+class Result extends Test implements Sports
+{
+float total;
+public void putwt()
+{
+System.out.println("Sport Wt = "+sportwt);
+}
+void display()
+{
+total=part1+part2+sportwt;
+putnumber();
+putmarks();
+putwt();
+System.out.println("Total Score = "+total);
+}
+}
+
+class Main
+{
+public static void main(String  args[])
+{
+Result stu1=new Result();
+stu1.getnumber(1234);
+stu1.getmarks(27.5F,33.0F);
+stu1.display();
+}
+}
+
+OUTPUT:
+Roll Number : 1234
+Mark obtained
+Part 1 = 27.5
+Part 2 = 33.0
+Sport Wt = 6.0
+Total Score = 66.5
+______________________________________________________________________________
+
+//EXAMPLE:
+
+import java.util.*;
+interface Addition
+{
+int sum(int a,int b);
+}
+interface Subtraction
+{
+int sub(int a,int b);
+}
+class Emp implements Addition, Subtraction
+{
+public int sum(int a,int b)
+{
+return a+b;
+}
+public int sub(int a,int b)
+{
+return a-b;
+}
+}
+class Manager implements Addition, Subtraction
+{
+public int sum(int a,int b)
+{
+return a+b+500;
+}
+public int sub(int a,int b)
+{
+return a-b-200;
+}
+}
+
+
+class Main
+{
+    public static void main(String args[])
+    {
+        Manager obj = new Manager();
+        
+        int additionResult = obj.sum(10, 5);
+        int subtractionResult = obj.sub(10, 5);
+        
+        System.out.println("Sum result: " + additionResult);
+        System.out.println("Sub result: " + subtractionResult);
+    }
+}
+
+OUTPUT:
+Sum result: 515
+Sub result: -195
+______________________________________________________________________________________
+//EXAMPLE
+
+
+  @FunctionalInterface
+interface StringConcate
+{
+    public String con(String a, String b);
+}
+
+class MyClass1
+{
+    void display()
+    {
+        StringConcate s = (s1, s2) -> s1 + s2;
+        System.out.println("Ans : " + s.con("Hello...", "World"));
+    }
+}
+
+class MyClass2
+{
+    void display()
+    {
+        StringConcate s = (s1, s2) -> "Mr." + s1 + s2;
+        System.out.println("Ans : " + s.con("Hello...", "World"));
+    }
+}
+class Main
+{
+    public static void main(String args[])
+    {
+        MyClass1 m1 = new MyClass1();
+        MyClass2 m2 = new MyClass2();
+
+        m1.display();
+        m2.display();
+    }
+}
+
+OUTPUT:
+Ans : Hello...World
+Ans : Mr.Hello...World
+________________________________________________________________________________________
+//LC - 34. Find First and Last Position of Element in Sorted Array
+
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+        int first = meth1(nums, target);
+        int last = meth2(nums, target);
+        return new int[]{first, last};
+    }
+
+    public int meth1(int[] nums, int target) {
+        int low = 0, high = nums.length - 1, ans = -1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (nums[mid] == target) {
+                ans = mid;
+                high = mid - 1;
+            } else if (nums[mid] < target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return ans;
+    }
+
+    public int meth2(int[] nums, int target) {
+        int low = 0, high = nums.length - 1, ans = -1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (nums[mid] == target) {
+                ans = mid;
+                low = mid + 1;
+            } else if (nums[mid] < target) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+        return ans;
+    }
+}
+-----------------------------------------------------------------------------------
+
+//LC - 38. Count and Say
+
+class Solution {
+    public String countAndSay(int n) {
+        String res="1";
+
+        for(int i=2;i<=n;i++)
+        {
+            StringBuilder sb=new StringBuilder();
+            int cnt=1;
+            for(int j=1;j<res.length();j++)
+            {
+                if(res.charAt(j)==res.charAt(j-1))
+                cnt++;
+                else{
+                    sb.append(cnt).append(res.charAt(j-1));
+                    cnt=1;
+                }
+            }
+            sb.append(cnt).append(res.charAt(res.length()-1));
+            res = sb.toString();
+        }
+        return res;
+    }
+}
+___________________________________________________________________________
+
+//LC - 41. First Missing Positive
+
+public class Solution {
+public int firstMissingPositive(int[] nums) {
+    int n = nums.length;
+    
+    // 1. mark numbers (num < 0) and (num > n) with a special marker number (n+1) 
+    // (we can ignore those because if all number are > n then we'll simply return 1)
+    for (int i = 0; i < n; i++) {
+        if (nums[i] <= 0 || nums[i] > n) {
+            nums[i] = n + 1;
+        }
+    }
+    // note: all number in the array are now positive, and on the range 1..n+1
+    
+    // 2. mark each cell appearing in the array, by converting the index for that number to negative
+    for (int i = 0; i < n; i++) {
+        int num = Math.abs(nums[i]);
+        if (num > n) {
+            continue;
+        }
+        num--; // -1 for zero index based array (so the number 1 will be at pos 0)
+        if (nums[num] > 0) { // prevents double negative operations
+            nums[num] = -1 * nums[num];
+        }
+    }
+    
+    // 3. find the first cell which isn't negative (doesn't appear in the array)
+    for (int i = 0; i < n; i++) {
+        if (nums[i] >= 0) {
+            return i + 1;
+        }
+    }
+    
+    // 4. no positive numbers were found, which means the array contains all numbers 1..n
+    return n + 1;
+}
+}
+____________________________________________________________________________________________________
+
+//LC - 74. Search a 2D Matrix
+
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+      int rows=matrix.length;
+      int cols=matrix[0].length;
+      int low=0,high=rows*cols-1;
+      while(low<=high)
+      {
+        int mid=low+(high-low)/2;
+        int r=mid/cols, c=mid%cols;
+        if(matrix[r][c]==target) return true;
+        else if(matrix[r][c]<target) low=mid+1;
+        else high =mid -1;
+      } 
+      return false;
+    }
+}
+----------------------------------------------------------------------------------
+//LC - 121. Best Time to Buy and Sell Stock
+
+class Solution {
+    public int maxProfit(int[] prices) {
+      int minPrice=Integer.MAX_VALUE;
+      int maxProfit=0;
+
+      for(int i=0; i<prices.length;i++) {
+        if(prices[i]<minPrice) minPrice=prices[i];
+        int profit=prices[i]-minPrice;
+        if(profit>maxProfit) maxProfit=profit;
+      } 
+      return maxProfit;
+    }
+}
+----------------------------------------------------------------
+
+
+
+
