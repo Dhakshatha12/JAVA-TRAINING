@@ -1,0 +1,358 @@
+HOMEWORK
+
+// LC - 1656. Design an Ordered Stream
+
+class OrderedStream {
+    int ptr;
+    String[] res;
+    
+    public OrderedStream(int n) {
+        ptr = 0;
+        res = new String[n];
+    }
+    
+    public List<String> insert(int id, String value) {
+        List<String> list = new ArrayList<>();
+        
+        res[id - 1] = value;
+        while (ptr < res.length && res[ptr] != null) {
+            list.add(res[ptr]);
+            ptr++;
+        }
+        
+        return list;
+    }
+}
+---------------------------------------------------------------------------------
+
+//LC - 2336. Smallest Number in Infinite Set
+
+class SmallestInfiniteSet {
+    PriorityQueue<Integer> queue;
+    int current;
+
+    public SmallestInfiniteSet() {
+        queue = new PriorityQueue<>();
+        current = 1;
+    }
+
+    public int popSmallest() {
+        int result = current;
+
+        if (!queue.isEmpty() && queue.peek() < current)
+            result = queue.poll();
+        else
+            current++;
+
+        while (!queue.isEmpty() && queue.peek() == result)
+            queue.poll();
+
+        return result;
+    }
+
+    public void addBack(int num) {
+        queue.add(num);
+    }
+}
+___________________________________________________________________________________
+
+EXTENSION PACK FOR JAVA
+-----------------------------
+REGEX - Regular Expression
+>Its common technique like looping
+>Supported lang : java, python, C#, javascript, SQL, ...
+>Its used to search, match, and validate strings, numbers and symbols.
+>Java provides regex support through Pattern and Matcher classes.
+>It uses some meta characters.
+META CHARACTERS IN JAVA IMAGE
+-------------------------------------------------------------------------------------
+// EXAMPLE 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      String s = "12345";
+      if(s.matches("[0-9]+"))
+      System.out.println("Only Numbers");
+      else 
+       System.out.println("Contains characters or symbols");
+    }
+}
+
+OUTPUT:
+Contains characters or symbols
+--------------------------------------------------------------------------
+//EXAMPLE- real time  VALIDATION FOR GETTING INPUT FROM THE USER - INCLUDING THE USERNAME AND INITIAL
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      String s = "Ngp.";
+      if(s.matches("[a-zA-Z]+"))
+      System.out.println("Only Characters and .");
+      else 
+       System.out.println("Invalid");
+    }
+}
+
+OUTPUT:
+Only Characters and .
+---------------------------------------------------------------------------------
+//EXAMPLE- real time  VALIDATION FOR GETTING- user phone number 
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      String s = "9123456789";
+      if(s.matches("[0-9]{10}")){
+      System.out.println("Valid mobile number" );
+      }else{ 
+       System.out.println("Invalid  mobile number");
+    }
+    }
+}
+------------------------------------------------------------------
+//Password validation
+//Conditions : Min 8 Characters, Atleast one uppercase, one lowercase,one digit
+
+
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      String pass = "Ngp12345";
+      String pattern="^(?=.*[a-z])(?=.*\\d).{8,}$";
+      if(pass.matches(pattern)){
+      System.out.println("Valid Password" );
+      }else{ 
+       System.out.println("Invalid Password");
+    }
+    }
+}
+output:
+Valid Password
+--------------------------------------------------------
+//LC - 65. Valid Number
+
+class Solution {
+    public boolean isNumber(String s) {
+        return s.matches("[+-]?((\\d+(\\.\\d*)?)|(\\.\\d+))([eE][+-]?\\d+)?");
+    }
+}
+-----------------------------------------------------------
+ENUM in java- EXAMPLE 
+
+#include <stdio.h>
+
+// Define the enum
+enum TrafficLight {
+    RED,    // 0
+    YELLOW, // 1
+    GREEN   // 2
+};
+
+int main() {
+    // Declare an enum variable and assign a value
+    enum TrafficLight signal = GREEN;
+
+    if (signal == GREEN) {
+        printf("Go! (Value: %d)\n", signal);
+    }
+
+    return 0;
+}
+-----------------------------------------------------------------
+
+enum OrderStatus {
+    PLACED(101), SHIPPED(102), DELIVERED(103), CANCELLED(104);
+
+    int value;
+
+    OrderStatus(int value) {
+        this.value = value;
+    }
+
+    int getValue() {
+        return value;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        OrderStatus s = OrderStatus.SHIPPED;
+        switch (s) {
+            case PLACED:
+                System.out.println("Order Placed" + s.getValue());
+                break;
+            case SHIPPED:
+                System.out.println("Order Shipped: " + s.getValue());
+                break;
+            case DELIVERED:
+                System.out.println("Order Delivered: " + s.getValue());
+                break;
+            case CANCELLED:
+                System.out.println("Order Cancelled: " + s.getValue());
+                break;
+        }
+    }
+}
+-------------------------------------------------------------------------------------------
+File Handling
+
+IOStream - Flow of data
+
+Source : keyboard , mouse
+Destination : screen , printer , memory , disk , network
+
+Java Streams are two types:
+InputStream , OutputStream
+
+Types of InputStream
+FileInputStream ,DataInputStream , BufferedInputStream , FilterInputStream, ObjectInputStream, ByteArrayInputStream...
+
+Types of OutputStream
+FileOutputStream ,DataOutputStream , BufferedOutputStream , FilterOutputStream, ObjectOutputStream, ByteArrayOutputStream...
+---------------------
+DataInputStream and DataOutputStream handles primitive datatypes
+ObjectOutputStream and ObjectInputStream for serialization and deserialization.
+---------------------
+In java file handling should be within exception handling
+------------------------------
+
+import java.io.*;
+
+class Main {
+    public static void main(String args[]) {
+        File inFile = new File("Stu.txt");
+        File outFile = new File("darshan.txt");
+        try {
+            FileReader ins = new FileReader(inFile);
+            FileWriter outs = new FileWriter(outFile);
+
+            int ch;
+            while ((ch = ins.read()) != -1) {
+                outs.write((char) ch + "*");
+            }
+            ins.close();
+            outs.close();
+        } catch (Exception ex) {
+        }
+        System.out.println("Done");
+    }
+}
+-------------------------------------------------------------------------------
+import java.io.*;
+
+class Main {
+    public static void main(String args[]) {
+        try {
+            FileInputStream inFile = new FileInputStream("Main.java");
+            int b;
+
+            while ((b = inFile.read()) != -1) {
+                System.out.print((char) b);
+            }
+            inFile.close();
+        } catch (Exception ex) {
+        }
+        System.out.println("Done");
+    }
+}
+-----------------------------------------------------------------------------
+import java.io.*;
+import javax.swing.filechooser.FileSystemView;
+
+class Main {
+    public static void main(String args[]) {
+        try {
+            FileSystemView fsv = FileSystemView.getFileSystemView();
+            File[] drives = File.listRoots();
+
+            if (drives != null && drives.length > 0) {
+                for (File drive : drives) {
+                    System.out.println("-------------");
+                    System.out.println("Drive Name : " + drive);
+                    System.out.println("Type of Drive : " + fsv.getSystemTypeDescription(drive));
+                    System.out.println(" Total Space : " + drive.getTotalSpace() / (1024 * 1024 * 1024) + " GB");
+                    System.out.println(" Free Space : " + drive.getFreeSpace() / (1024 * 1024 * 1024) + " GB");
+                    System.out.println(" Usable Space : " + drive.getUsableSpace() / (1024 * 1024 * 1024) + " GB");
+                }
+            }
+        } catch (Exception e) {
+        }
+    }
+}
+
+OUTPUT:
+-------------
+Drive Name : /
+Type of Drive : null
+ Total Space : 95 GB
+ Free Space : 60 GB
+ Usable Space : 60 GB
+-------------------------------------------------------------------------------------------------------------
+
+SERIALIZATION AND DESERIALIZATION
+
+>Serialization means converting an object into a byte.
+So,we can transfer a file over network
+
+>Deserialization means converting a byte stream into original java object.
+---------------------------------------------------
+
+import java.io.*;
+class Main
+{
+    public static void main(String args[])
+    {
+        try
+        {
+            Employee e = new Employee(1001, "Vidhul");
+            // Serialization
+            ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("Employee.txt"));
+            out.writeObject(e);
+            out.close();
+            System.out.println("Written successfully");
+        }
+        catch (Exception e) {}
+    }
+}
+
+-----------------------------------------------------------
+
+import java.io.*;
+
+class Employee implements Serializable 
+{
+int id;
+String name;
+
+public Employee(int id,String name)
+{
+this.id=id;
+this.name=name;
+}
+}
+
+class Main {
+    public static void main(String[] args) {
+    try{
+    //DESERIALIZATION 
+    ObjectInputStream in = new ObjectInputStream(new FileInputStream("Employee.txt")); 
+     Employee e = (Employee) in.readObject();
+     System.out.println("Emp ID : " +e.id);
+     System.out.println("Emp Name : " +e.name);
+     in.close();
+    
+    }
+       
+        catch(Exception e){}
+    }
+}
+--------------------------------------------------------------------------
+
+
+
+

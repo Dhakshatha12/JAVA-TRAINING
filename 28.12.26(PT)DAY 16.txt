@@ -1,0 +1,434 @@
+//LC -676. Implement Magic Dictionary
+
+class MagicDictionary {
+Set<String> dictionary;
+    public MagicDictionary() {
+        dictionary=new HashSet<>();
+    }
+    
+    public void buildDict(String[] dictionary) {
+        for(String w:dictionary) {
+            this.dictionary.add(w);
+        }
+    }
+    
+    public boolean search(String searchWord) {
+        for(String w:dictionary) {
+            if(w.length()!=searchWord.length()) continue;
+            int cnt=0;
+            for(int i=0;i<w.length();i++) {
+                if(w.charAt(i)!=searchWord.charAt(i))
+                cnt++;
+            }
+            if(cnt==1)
+            return true;
+        }
+        return false;
+    }
+}
+output:
+xample 1:
+
+Input
+["MagicDictionary", "buildDict", "search", "search", "search", "search"]
+[[], [["hello", "leetcode"]], ["hello"], ["hhllo"], ["hell"], ["leetcoded"]]
+Output
+[null, null, false, true, false, false]
+
+Explanation
+MagicDictionary magicDictionary = new MagicDictionary();
+magicDictionary.buildDict(["hello", "leetcode"]);
+magicDictionary.search("hello"); // return False
+magicDictionary.search("hhllo"); // We can change the second 'h' to 'e' to match "hello" so we return True
+magicDictionary.search("hell"); // return False
+magicDictionary.search("leetcoded"); // return False
+ 
+-------------------------------------------------------------------------------------------------------------------
+
+//LC 677. Map Sum Pairs
+
+class MapSum {
+HashMap<String,Integer>m;
+    public MapSum() {
+       m =new HashMap<>();
+    }
+    
+    public void insert(String key, int val) {
+        m.put(key,val);
+    }
+    
+    public int sum(String prefix) {
+        int tot=0;
+        for(String k:m.keySet())
+        {
+            if(k.startsWith(prefix))
+            tot=tot+m.get(k);
+        }
+        return tot;
+    }
+}
+
+/**
+ * Your MapSum object will be instantiated and called as such:
+ * MapSum obj = new MapSum();
+ * obj.insert(key,val);
+ * int param_2 = obj.sum(prefix);
+ */
+
+output:
+
+Example 1:
+
+Input
+["MapSum", "insert", "sum", "insert", "sum"]
+[[], ["apple", 3], ["ap"], ["app", 2], ["ap"]]
+Output
+[null, null, 3, null, 5]
+
+Explanation
+MapSum mapSum = new MapSum();
+mapSum.insert("apple", 3);  
+mapSum.sum("ap");           // return 3 (apple = 3)
+mapSum.insert("app", 2);    
+mapSum.sum("ap");           // return 5 (apple + app = 3 + 2 = 5)
+-------------------------------------------------------------------------------------------------------------------
+
+//LC 720. Longest Word in Dictionary
+
+class Solution {
+    public String longestWord(String[] words) {
+        Arrays.sort(words);
+        Set<String> s=new HashSet<>();
+        String res="";
+        for(String w:words)
+        {
+            if(w.length()==1 || s.contains(w.substring(0,w.length()-1)))
+            {
+                s.add(w);
+                if(w.length()>res.length())
+                res=w;
+            }
+        }
+        return res;
+    }
+}
+output:
+
+
+Example 1:
+
+Input: words = ["w","wo","wor","worl","world"]
+Output: "world"
+Explanation: The word "world" can be built one character at a time by "w", "wo", "wor", and "worl".
+-------------------------------------------------------------------------------------------------------------------
+
+//LC -2043. Simple Bank System
+class Bank {
+long balance[];
+    public Bank(long[] balance) {
+       this.balance=balance; 
+    }
+    
+    public boolean transfer(int account1, int account2, long money) {
+        if(!isValid(account1) || !isValid(account2))
+        return false;
+        if(balance[account1-1]<money)return false;
+        balance[account1-1]-=money;
+        balance[account2-1] += money;
+        return true;
+    }
+    
+    public boolean deposit(int account, long money) {
+        if(!isValid(account))return false;
+        balance[account-1] +=money;
+        return true;
+    }
+    
+    public boolean withdraw(int account, long money) {
+        if(!isValid(account)) return false;
+        if(balance[account-1]<money)return false;
+        balance[account-1]-=money;
+        return true;
+    }
+    private boolean isValid(int account)
+    {
+        return account >=1 && account<=balance.length;
+    }
+}
+
+/**
+ * Your Bank object will be instantiated and called as such:
+ * Bank obj = new Bank(balance);
+ * boolean param_1 = obj.transfer(account1,account2,money);
+ * boolean param_2 = obj.deposit(account,money);
+ * boolean param_3 = obj.withdraw(account,money);
+ */
+
+OUTPUT:
+Example 1:
+
+Input
+["Bank", "withdraw", "transfer", "deposit", "transfer", "withdraw"]
+[[[10, 100, 20, 50, 30]], [3, 10], [5, 1, 20], [5, 20], [3, 4, 15], [10, 50]]
+Output
+[null, true, true, true, false, false]
+
+Explanation
+Bank bank = new Bank([10, 100, 20, 50, 30]);
+bank.withdraw(3, 10);    // return true, account 3 has a balance of $20, so it is valid to withdraw $10.
+                         // Account 3 has $20 - $10 = $10.
+bank.transfer(5, 1, 20); // return true, account 5 has a balance of $30, so it is valid to transfer $20.
+                         // Account 5 has $30 - $20 = $10, and account 1 has $10 + $20 = $30.
+bank.deposit(5, 20);     // return true, it is valid to deposit $20 to account 5.
+                         // Account 5 has $10 + $20 = $30.
+bank.transfer(3, 4, 15); // return false, the current balance of account 3 is $10,
+                         // so it is invalid to transfer $15 from it.
+bank.withdraw(10, 50);   // return false, it is invalid because account 10 does not 
+-------------------------------------------------------------------------------------------------------------------
+
+//LC- 2241. Design an ATM Machine
+
+class ATM {
+int[] notes={20,50,100,200,500};
+long[] cnt=new long[notes.length];
+    public ATM() {
+        
+    }
+    
+    public void deposit(int[] banknotesCount) {
+        for(int i=0;i<notes.length;i++)
+        cnt[i]+=banknotesCount[i];
+    }
+    
+    public int[] withdraw(int amount) {
+        int[] res=new int[notes.length];
+        for(int i=notes.length-1;i>=0;i--)
+        {
+            int n=amount/notes[i];
+            int take=(int)Math.min(cnt[i],n);
+            res[i]=take;
+            amount=amount-take*notes[i];
+        }
+        if(amount!=0) return new int[]{-1};
+        for(int i=0;i<notes.length;i++)
+        cnt[i]=cnt[i]-res[i];
+        return res;
+    }
+}
+
+/**
+ * Your ATM object will be instantiated and called as such:
+ * ATM obj = new ATM();
+ * obj.deposit(banknotesCount);
+ * int[] param_2 = obj.withdraw(amount);
+ */
+OUTPUT:
+Example 1:
+
+Input
+["ATM", "deposit", "withdraw", "deposit", "withdraw", "withdraw"]
+[[], [[0,0,1,2,1]], [600], [[0,1,0,1,1]], [600], [550]]
+Output
+[null, null, [0,0,1,0,1], null, [-1], [0,1,0,0,1]]
+------------------------------------------------------------------------------------------------------------------
+
+//LC-2353. Design a Food Rating System
+-------------------------------------------------------------------------------------------------------------------
+
+Bitwise Example:
+class Main 
+{
+    public static void main (String[] args) {
+    int a=60; /* 0011 1100   */
+    int b=13; /* 0000 1101   */
+    int c;
+    c=a&b;
+    System.out.print("Ans is : "+c);
+    c=a|b;
+    System.out.print("Ans is : "+c);
+    c=a^b;
+    System.out.print("Ans is : "+c);
+    c=~a;
+    System.out.print("Ans is : "+c);
+ }
+}
+-------------------------
+231. Power of Two [Easy]
+class Solution {
+    public boolean isPowerOfTwo(int n) {
+      //System.out.println("Ans : " + (n&(n-1)));
+        return n>0 && (n&(n-1))==0;
+    }
+}
+-------------------------------------------------------------------------------------------------------------------
+
+ import java.util.*;
+
+public class Main {
+  static void meth(int[] nums)
+  {
+    for(int i:nums)
+    {
+      for(int j:nums)
+      {
+      System.out.println("i="+i+"|j="+j);
+      }
+      System.out.println();
+    }
+  }
+    public static void main(String[] args) {
+    int nums[]={1,2,3,4,5};
+    meth(nums);
+}
+}
+output:
+
+i=1|j=1
+i=1|j=2
+i=1|j=3
+i=1|j=4
+i=1|j=5
+
+i=2|j=1
+i=2|j=2
+i=2|j=3
+i=2|j=4
+i=2|j=5
+
+i=3|j=1
+i=3|j=2
+i=3|j=3
+i=3|j=4
+i=3|j=5
+
+i=4|j=1
+i=4|j=2
+i=4|j=3
+i=4|j=4
+i=4|j=5
+
+i=5|j=1
+i=5|j=2
+i=5|j=3
+i=5|j=4
+i=5|j=5
+
+------------------------------------------------------------------------------------------------------------------
+//example-O(2^n)-exponential time
+
+import java.util.*;
+
+public class Main {
+  static int meth(int n)
+  {
+    if(n<=1)return n;
+    return meth(n-1)+meth(n-2);
+  }
+      
+    public static void main(String[] args) {
+    System.out.println(meth(5));
+}
+}
+
+output:
+5
+-------------------------------------------------------------------------------------------------------------------
+
+//LC-136. Single Number
+
+class Solution {
+    public int singleNumber(int[] nums) {
+       int res=0;
+       for(int num:nums) 
+       {
+        res=res^num;
+       }
+       return res;
+    }
+}
+output:
+Example 1:
+
+Input: nums = [2,2,1]
+
+Output: 1
+
+Example 2:
+
+Input: nums = [4,1,2,1,2]
+
+Output: 4
+-------------------------------------------------------------------------------------------------------------------
+
+need step by step explanation to example 2:
+input: nums=[4,1,2,1,2]
+output:4
+
+like below format:
+60-0011 1100 ^
+13-0000 1101
+---------------
+   0011 0001
+---------------
+-------------------------------------------------------------------------------------------------------------------
+//LC-137. Single Number II
+
+class Solution {
+    public int singleNumber(int[] nums) {
+     int o=0, t=0;
+     for(int n:nums)
+     {
+        o=(o^n)& ~t;
+        t=(t^n)& ~o;
+     }   
+     return o;
+    }
+}
+
+output:
+Example 1:
+
+Input: nums = [2,2,3,2]
+Output: 3
+Example 2:
+
+Input: nums = [0,1,0,1,0,1,99]
+Output: 99
+ ------------------------------------------------------------------------------------------------------------------
+
+//LC-260. Single Number III
+
+class Solution {
+    public int[] singleNumber(int[] nums) {
+        int res=0;
+        for(int n:nums) //step 1
+        res=res^n;
+        int bit=res & -res; //step 2
+        int a=0,b=0;
+
+        for(int n:nums) //step 3
+        {
+            if((n&bit)==0)
+            a^=n;
+            else
+            b^=n;
+        }
+        return new int[]{a,b};
+    }
+}
+
+output:
+Example 1:
+
+Input: nums = [1,2,1,3,2,5]
+Output: [3,5]
+Explanation:  [5, 3] is also a valid answer.
+Example 2:
+
+Input: nums = [-1,0]
+Output: [-1,0]
+Example 3:
+
+Input: nums = [0,1]
+Output: [1,0]
+-------------------------------------------------------------------------------------------------------------------
