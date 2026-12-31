@@ -1,0 +1,207 @@
+RECURSION
+>A function / method call itself
+>Can avoid loopings.
+>It has two terms:
+ 1.Base Condition
+   -Specifies when recursion should stop.
+   -Prevents infinite method calls.
+
+ 2.Recursive Call
+   -Each call should move towards the base condition.
+
+--------------------------------------------------------
+//EXAMPLE:
+
+import java.util.*;
+
+public class Main {
+  public static int sumNums(int n ){
+  if(n==0) return 0;//base calls 
+  return n+sumNums(n-1);//recursive calls
+  } 
+    public static void main(String[] args) {
+      System.out.println("Sum of Natural Numbers :" +sumNums(5));
+//nested method , inner method gets executed first 
+    }
+}
+
+OUTPUT:
+
+Sum of Natural Numbers :15
+
+----------------------------------------------------------
+//EXAMPLE:
+
+import java.util.*;
+
+public class Main {
+  public static int fact(int n ){
+  if(n==1) return 1;//base calls 
+  return n+fact(n-1);//recursive calls
+  } 
+    public static void main(String[] args) {
+      System.out.println("Factorial Value :" +fact(5));//nested method , inner method gets executed first 
+    }
+}
+----------------------------------------------------------------
+Exercise: Print numbers in descending order using recursion
+
+import java.util.*;
+
+public class Main {
+  public static void print(int n ){
+  if(n==0) return ;
+   System.out.println(n+ " ");
+   print(n-1); 
+  } 
+    public static void main(String[] args) {
+        print(10);
+    }
+}
+
+-----------------------------------------------------------------
+//EXAMPLE:
+
+import java.util.*;
+
+public class Main {
+    public static boolean isPalindrome(String s, int left, int right) {
+        if (left >= right) return true; // base case
+        if (s.charAt(left) != s.charAt(right)) return false;
+        return isPalindrome(s, left + 1, right - 1); // recursive calls
+    }
+
+    public static void main(String[] args) { // Entry point
+        String s = "LIRIL";
+        System.out.println(isPalindrome(s, 0, s.length() - 1));
+    }
+}
+
+OUTPUT:
+true
+------------------------------------------------------------------------------
+//LC - 394. Decode String
+
+class Solution {
+    int idx = 0;
+
+    public String decode(String s) {
+        StringBuilder res = new StringBuilder();
+        while (idx < s.length() && s.charAt(idx) != ']') {
+            char ch = s.charAt(idx);
+            if (Character.isDigit(ch)) {
+                int cnt = 0;
+                while (idx < s.length() && Character.isDigit(s.charAt(idx))) {
+                    cnt = cnt * 10 + (s.charAt(idx) - '0');
+                    idx++;
+                }
+                idx++; // to ignore '['
+                String de = decode(s);
+                idx++; // to ignore ']'
+                for (int i = 0; i < cnt; i++) {
+                    res.append(de);
+                }
+            } else {
+                res.append(ch);
+                idx++;
+            }
+        }
+        return res.toString();
+    }
+
+    public String decodeString(String s) {
+        return decode(s);
+    }
+}
+-----------------------------------------------------------------------
+//LC - 390. Elimination Game
+
+class Solution {
+    static int eliminate(int n, boolean left) {
+        if (n == 1) return 1; // base case
+        int res = 2 * eliminate(n / 2, !left); // recursive call
+        if (!left && n % 2 == 0) res = res - 1;
+        return res;
+    }
+
+    public int lastRemaining(int n) {
+        return eliminate(n, true);
+    }
+}
+-----------------------------------------------------
+//LC - 779. K-th Symbol in Grammar
+
+class Solution {
+    public int kthGrammar(int n, int k) {
+        if (n == 1) return 0; // base condition
+        int p = (int) Math.pow(2, n - 2);
+        if (k <= p)
+            return kthGrammar(n - 1, k);
+        else
+            return 1 - kthGrammar(n - 1, k - p);
+    }
+}
+-------------------------------------------------------
+//LC - 2094. Finding 3-Digit Even Numbers
+
+import java.util.TreeSet;
+
+class Solution {
+    TreeSet<Integer> set = new TreeSet<>();
+
+    void generate(int[] arr, int num, int cnt, int i, int j) {
+        if (cnt == 3) {
+            if (num % 2 == 0) {
+                set.add(num);
+            }
+            return;
+        }
+
+        for (int k = 0; k < arr.length; k++) {
+            if (cnt == 0 && arr[k] == 0) continue;           // No leading zeros
+            if (cnt == 2 && arr[k] % 2 != 0) continue;      // Must end with an even digit
+            if (cnt == 1 && k == i) continue;               // Reuse check for 1st digit index
+            if (cnt == 2 && (k == i || k == j)) continue;   // Reuse check for 1st & 2nd indices
+
+            if (cnt == 0) {
+                generate(arr, num * 10 + arr[k], cnt + 1, k, j);
+            } else if (cnt == 1) {
+                generate(arr, num * 10 + arr[k], cnt + 1, i, k);
+            } else {
+                generate(arr, num * 10 + arr[k], cnt + 1, i, j);
+            }
+        }
+    }
+
+    public int[] findEvenNumbers(int[] digits) {
+        set.clear();
+        generate(digits, 0, 0, -1, -1);
+        return set.stream().mapToInt(Integer::intValue).toArray();
+    }
+}
+----------------------------------------------------------------------------------------------------------------
+//LC - 1922. Count Good Numbers
+
+class Solution {
+    private static final long MOD = 1_000_000_007L;
+
+    public long pow(long a, long b) {
+        if (b == 0) return 1;
+        long temp = pow(a, b / 2);
+        long sq = (temp * temp) % MOD;
+        if (b % 2 == 0) return sq;
+        return ((a % MOD) * sq) % MOD;
+    }
+
+    public int countGoodNumbers(long n) {
+        long even = (n + 1) / 2;
+        long odd = n / 2;
+        long a = pow(4, odd);
+        long b = pow(5, even);
+        return (int) ((a * b) % MOD);
+    }
+}
+----------------------------------------------------------------
+
+
+
