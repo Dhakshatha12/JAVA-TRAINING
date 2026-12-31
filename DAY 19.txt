@@ -1,0 +1,252 @@
+TYPES OF RECURSION
+-------------------------
+1.Direct recursion(method call itself)
+2.indirect recursion(method call each other)
+3.Tail recursion(method call in last operation)
+4.Head recursion(method 
+5.Tree recursion
+6.Nested recursion
+------------------------------------------------------------
+// Example of indirect recursion
+
+import java.util.*;
+
+public class Main {
+    public static boolean isEven(int n) {
+        if (n == 0) return true;
+        return isOdd(n - 1);
+    }
+
+    public static boolean isOdd(int n) {
+        if (n == 0) return false;
+        return isEven(n - 1);
+    }
+
+    public static void main(String[] args) { // Entry point
+        if (isEven(8)) {
+            System.out.println("Even Number");
+        } else {
+            System.out.println("Odd Number");
+        }
+    }
+}
+----------------------------------------------------------------------------
+linear / non linear
+hierarchial model - linear
+-------------------------------
+What to Datastructure?
+
+Data manipulation in effective manner is called data structure.
+Data manipulation may sorting, ordering,searching and filtering.
+
+Sorting - Arranging data in asc or desc format.
+Ordering - Arranging data by category.
+---------------------------------
+
+Array is the first data structure concept.
+It used in Fortran programming lang at 1953.
+
+-----------------------------------
+
+REAL TIME EXAMPLE using data structure :
+
+1.GPS - Graph ( to find shortest path).
+2.Social Media - Tree(to connect users).
+3.Files and Folders - Tree
+4.OS - Queue and Stack
+5.Web apps - HashMap
+6.SEO (Search engine optimization) - Heap
+7.Java Compiler - Stack
+
+------------------------------------
+
+What is algorithm?
+>Step by step logic(instruction) to complete a task in efficient way.
+
+Algorithm has 5 characters:
+1.Finiteness 2.Input 3.Output 4.Effective 5.Definiteness
+
+----------------------------------
+Why we need DS?
+1.To save time 2.Save memory space 3.Effective logic
+
+-----------------------------------
+
+What is programming logic?
+Draft steps of algorithm.
+
+-----------------------------------
+
+Sorting algorithms:
+1.bubble 2.selection 3.insertion 4.merge 5.quick 6.shell 7.heap
+
+------------------------------------
+
+Two commonly used techniques for desiging algorithms are:
+Divide and Conquer approach 
+Greedy approach
+
+------------------------------------
+
+BUBBLE SORTING ALGORITHM:
+ >is one of the simplest sorting algorithms
+ >Has a quadratic order of growth and is therefore suitable for sorting small lists only
+ >works by repeatedly scanning through the list, comparing adjacent elements and swapping them if there are in the wrong order.
+
+//EXAMPLE FOR BUBBLE SORT:
+
+import java.util.*;
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = {5, 2, 6, 7, 3};
+        int n = arr.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            boolean swapped = false;
+
+            for (int j = 1; j < n - i; j++) {
+                if (arr[j - 1] > arr[j]) {
+                    int temp = arr[j - 1];
+                    arr[j - 1] = arr[j];
+                    arr[j] = temp;
+                    swapped = true;
+                }
+            }
+
+            if (!swapped) {
+                break;
+            }
+        }
+
+        for (int e : arr) {
+            System.out.print(e + " ");
+        }
+    }
+}
+----------------------------------------------
+
+SELECTION SORT ALGORITHM
+
+ >Has a quadratic order of growth and is therefore suitable for sorting small lists only 
+ > Scans through the list iteratively, selects one item in each scan, and moves the item to its correct position in the list   
+
+
+//EXAMPLE FOR SELECTION SORT:
+
+import java.util.*;
+public class Main {
+public static void main(String[] args) // Entry point
+{
+    int arr[]={105,120,10,200,20};
+    int temp=0;
+    int n=arr.length;
+    for(int i=0;i<n;i++)
+    {
+        int min=i; // scanning minimum value for each pass
+        for(int j=i+1;j<n;j++)
+        {
+            if(arr[j]<arr[min])
+            {
+                min=j; // selecting minimum index
+            }
+        }
+        if(min!=i)
+        {
+            temp=arr[min];
+            arr[min]=arr[i];
+            arr[i]=temp;
+        }
+    }
+    for(int e:arr) System.out.print(e + " ");
+}
+}
+
+OUTPUT:
+10 20 105 120 200 
+
+-----------------------------------------------
+
+INSERTION SORTING ALGORITHM
+
+ >Has a quadratic order of growth and is therefore suitable for sorting small lists only.
+ >Is much more efficient than bubble sort, and selection sort, if the list that needs to be sorted is nearly sorted.
+
+
+//EXAMPLE FOR INSERTION SORT:
+
+import java.util.*;
+public class Main {
+public static void main(String[] args) // Entry point
+{
+    int arr[]={70,80,30,10,20};
+    int n=arr.length;
+    int j=0;
+    for(int i=1;i<n;i++)
+    {
+        int key=arr[i];
+        j=i-1;//sorted list 
+        while(j>-1 && arr[j]>key){
+          arr[j+1]=arr[j];
+          j--;
+        }
+        arr[j+1]=key;
+    }
+    for(int e:arr) System.out.print(e + " ");
+}
+}
+-----------------------------------------------------------------
+//LC - 704. Binary Search
+
+class Solution {
+    public int search(int[] nums, int target) {
+        int left=0,right=nums.length-1,res=-1;
+        while(left<=right){
+            int mid=left+(right-left)/2;
+            if(nums[mid] == target){
+                return mid;
+            }
+            if(nums[mid]<target){
+                left=mid+1;
+            }
+            else right=mid-1;
+        }
+        return -1;
+    }
+}
+------------------------------------------------------------
+//LC - 33. Search in Rotated Sorted Array
+
+class Solution {
+    public int search(int[] nums, int target) {
+        int start = 0, end = nums.length - 1;
+
+        while (start <= end) {
+            int mid = start + (end - start) / 2;
+
+            if (nums[mid] == target) return mid;
+
+            // Check if left part is sorted
+            if (nums[mid] >= nums[start]) {
+                if (target >= nums[start] && target < nums[mid]) {
+                    end = mid - 1; // move left
+                } else {
+                    start = mid + 1; // move right
+                }
+            } 
+            // Right part is sorted
+            else {
+                if (target > nums[mid] && target <= nums[end]) {
+                    start = mid + 1; // move right
+                } else {
+                    end = mid - 1; // move left
+                }
+            }
+        }
+
+        return -1;
+    }
+}
+------------------------------------------------------------------------------
+
+
+
